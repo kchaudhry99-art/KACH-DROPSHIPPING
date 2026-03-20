@@ -1,0 +1,188 @@
+import { useState } from 'react';
+import { Layout, Palette, Type, Image as ImageIcon, Globe, Check, Save, Play, ShoppingCart } from 'lucide-react';
+import { Card } from '@/src/components/Card';
+import { Button } from '@/src/components/Button';
+import { motion } from 'motion/react';
+
+export function StoreBuilder() {
+  const [activeTab, setActiveTab] = useState('layout');
+
+  return (
+    <div className="h-[calc(100vh-64px)] -m-8 flex overflow-hidden">
+      {/* Left Sidebar Controls */}
+      <aside className="w-80 border-r border-border bg-white flex flex-col">
+        <div className="p-6 border-b border-border">
+          <h1 className="text-xl font-bold text-primary">Store Builder</h1>
+          <p className="text-sm text-muted-foreground">Customize your storefront</p>
+        </div>
+
+        <div className="flex-1 overflow-y-auto">
+          <div className="flex border-b border-border">
+            <button 
+              onClick={() => setActiveTab('layout')}
+              className={cn('flex-1 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'layout' ? 'border-accent text-accent' : 'border-transparent text-muted-foreground hover:text-primary')}
+            >
+              <Layout className="w-4 h-4 mx-auto mb-1" />
+              Layout
+            </button>
+            <button 
+              onClick={() => setActiveTab('style')}
+              className={cn('flex-1 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'style' ? 'border-accent text-accent' : 'border-transparent text-muted-foreground hover:text-primary')}
+            >
+              <Palette className="w-4 h-4 mx-auto mb-1" />
+              Style
+            </button>
+            <button 
+              onClick={() => setActiveTab('content')}
+              className={cn('flex-1 py-3 text-sm font-medium border-b-2 transition-colors', activeTab === 'content' ? 'border-accent text-accent' : 'border-transparent text-muted-foreground hover:text-primary')}
+            >
+              <Type className="w-4 h-4 mx-auto mb-1" />
+              Content
+            </button>
+          </div>
+
+          <div className="p-6 space-y-6">
+            {activeTab === 'layout' && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Header Style</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-3 border-2 border-accent rounded-lg bg-accent/5 cursor-pointer">
+                      <div className="h-2 w-full bg-accent/20 rounded mb-1" />
+                      <div className="h-1 w-1/2 bg-accent/20 rounded" />
+                    </div>
+                    <div className="p-3 border border-border rounded-lg hover:border-accent/50 cursor-pointer">
+                      <div className="h-2 w-full bg-slate-200 rounded mb-1" />
+                      <div className="h-1 w-1/3 bg-slate-200 rounded mx-auto" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Product Grid</label>
+                  <select className="w-full bg-slate-50 border border-border rounded-lg px-3 py-2 text-sm">
+                    <option>2 Columns</option>
+                    <option selected>3 Columns</option>
+                    <option>4 Columns</option>
+                  </select>
+                </div>
+
+                <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                  <span className="text-sm font-medium">Show Search Bar</span>
+                  <div className="w-10 h-5 bg-accent rounded-full relative">
+                    <div className="absolute right-1 top-1 w-3 h-3 bg-white rounded-full shadow-sm" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'style' && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Primary Color</label>
+                  <div className="flex gap-2">
+                    {['#2563EB', '#7C3AED', '#DB2777', '#059669', '#000000'].map(color => (
+                      <div 
+                        key={color}
+                        className={cn('w-8 h-8 rounded-full cursor-pointer ring-offset-2', color === '#2563EB' && 'ring-2 ring-accent')}
+                        style={{ backgroundColor: color }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Typography</label>
+                  <div className="space-y-2">
+                    <div className="p-3 border border-border rounded-lg flex items-center justify-between cursor-pointer hover:bg-slate-50">
+                      <span className="font-sans text-sm">Inter (Default)</span>
+                      <Check className="w-4 h-4 text-accent" />
+                    </div>
+                    <div className="p-3 border border-border rounded-lg flex items-center justify-between cursor-pointer hover:bg-slate-50">
+                      <span className="font-serif text-sm">Playfair Display</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'content' && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Store Name</label>
+                  <input type="text" defaultValue="My Elite Store" className="w-full bg-slate-50 border border-border rounded-lg px-3 py-2 text-sm" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Hero Headline</label>
+                  <textarea rows={3} defaultValue="Premium products, delivered to your door." className="w-full bg-slate-50 border border-border rounded-lg px-3 py-2 text-sm" />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="p-6 border-t border-border bg-slate-50 space-y-3">
+          <Button variant="secondary" className="w-full gap-2">
+            <Save className="w-4 h-4" />
+            Save Draft
+          </Button>
+          <Button className="w-full gap-2">
+            <Play className="w-4 h-4" />
+            Publish Store
+          </Button>
+        </div>
+      </aside>
+
+      {/* Right Live Preview */}
+      <main className="flex-1 bg-slate-100 p-12 overflow-y-auto flex flex-col items-center">
+        <div className="w-full max-w-4xl bg-white shadow-2xl rounded-xl overflow-hidden min-h-[800px] flex flex-col">
+          {/* Preview Header */}
+          <header className="p-6 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="text-xl font-bold">My Elite Store</h2>
+            <nav className="flex gap-6 text-sm font-medium text-slate-600">
+              <span>Home</span>
+              <span>Shop</span>
+              <span>About</span>
+              <ShoppingCart className="w-5 h-5" />
+            </nav>
+          </header>
+
+          {/* Preview Hero */}
+          <section className="py-20 px-12 bg-slate-50 text-center space-y-6">
+            <h1 className="text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Premium products,<br />delivered to your door.
+            </h1>
+            <p className="text-lg text-slate-600 max-w-lg mx-auto">
+              Discover our curated collection of high-quality essentials designed for modern living.
+            </p>
+            <Button size="lg" className="rounded-full">Shop Collection</Button>
+          </section>
+
+          {/* Preview Grid */}
+          <section className="p-12 grid grid-cols-3 gap-8">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="space-y-3">
+                <div className="aspect-square bg-slate-100 rounded-lg overflow-hidden">
+                  <img src={`https://picsum.photos/seed/shop-${i}/400/400`} alt="Product" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900">Premium Item {i}</h4>
+                  <p className="text-slate-600">$49.00</p>
+                </div>
+              </div>
+            ))}
+          </section>
+        </div>
+        
+        <div className="mt-8 flex items-center gap-4 text-muted-foreground text-sm">
+          <Globe className="w-4 h-4" />
+          <span>Previewing at: my-elite-store.drop-ship.com</span>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function cn(...inputs: any[]) {
+  return inputs.filter(Boolean).join(' ');
+}

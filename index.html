@@ -1,0 +1,28 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Sidebar } from '@/src/components/Sidebar';
+import { Dashboard } from '@/src/views/Dashboard';
+import { Products } from '@/src/views/Products';
+import { Orders } from '@/src/views/Orders';
+import { StoreBuilder } from '@/src/views/StoreBuilder';
+
+export default function App() {
+  return (
+    <Router>
+      <div className="flex min-h-screen bg-slate-50">
+        <Sidebar />
+        <main className="flex-1 p-8 overflow-y-auto">
+          <div className="max-w-7xl mx-auto">
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/orders" element={<Orders />} />
+              <Route path="/builder" element={<StoreBuilder />} />
+              <Route path="/analytics" element={<Dashboard />} /> {/* Placeholder */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
+        </main>
+      </div>
+    </Router>
+  );
+}
